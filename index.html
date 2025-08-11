@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Adblocker Test</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: linear-gradient(135deg, #1a0040, #0d0b33);
+      color: #fff;
+      text-align: center;
+      padding: 40px;
+    }
+    h1 {
+      color: #d6d3ff;
+      text-shadow: 0 0 10px #9333ea;
+    }
+    .result {
+      margin-top: 30px;
+      font-size: 1.2rem;
+    }
+    .pass {
+      color: #00ff99;
+    }
+    .fail {
+      color: #ff4b4b;
+    }
+    .test-box {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>🛡️ Adblocker Test</h1>
+  <p>This page checks if your browser blocks common ad elements.</p>
+
+  <div class="result" id="result">Running test...</div>
+
+  <!-- Hidden test elements -->
+  <div class="test-box">
+    <div class="adsbygoogle" style="width:300px;height:250px;background:#ccc;"></div>
+    <img id="adImage" src="https://pagead2.googlesyndication.com/pagead/imgad?id=CICAgKDz8uLzDBABGA" width="1" height="1" alt="ad test" />
+    <script src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+  </div>
+
+  <script>
+    setTimeout(() => {
+      const adDiv = document.querySelector('.adsbygoogle');
+      const adImg = document.getElementById('adImage');
+
+      const adDivBlocked = adDiv && (adDiv.offsetHeight === 0 || adDiv.offsetParent === null);
+      const adImgBlocked = adImg && (adImg.naturalHeight === 0);
+
+      const isBlocked = adDivBlocked || adImgBlocked;
+
+      const result = document.getElementById('result');
+      if (isBlocked) {
+        result.innerHTML = '✅ Adblocker is active';
+        result.className = 'result pass';
+      } else {
+        result.innerHTML = '❌ Adblocker is not active';
+        result.className = 'result fail';
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
